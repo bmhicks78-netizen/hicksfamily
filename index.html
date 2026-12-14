@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hicks Family</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#3b1f4a;--plum2:#5a2f70;--gold:#f2b705;--ink:#f1eaf6;--mute:#c9b8d6}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--ink);
+ background:radial-gradient(1200px 700px at 50% -10%,#6a3a85 0%,var(--plum) 45%,#1d0f26 100%);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px}
+.mark{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;margin:0 auto 22px;
+ background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font:700 38px/1 Fredoka,sans-serif;color:var(--gold)}
+h1{font:700 clamp(40px,9vw,76px)/1.02 Fredoka,sans-serif;margin:0;letter-spacing:.5px}
+h1 span{color:var(--gold)}
+p{margin:14px 0 0;color:var(--mute);font-size:clamp(16px,2.6vw,19px)}
+.links{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;
+ font:600 17px Fredoka,sans-serif;text-decoration:none;color:var(--plum);background:var(--gold);transition:transform .15s}
+.links a:hover,.links a:focus-visible{transform:translateY(-2px)}
+.links a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+footer{position:fixed;bottom:16px;left:0;right:0;font-size:13px;color:rgba(241,234,246,.45)}
+</style>
+</head>
+<body>
+<main>
+ <div class="mark" aria-hidden="true">H</div>
+ <h1>The Hicks <span>Family</span></h1>
+ <p>Our little corner of the internet. More coming soon.</p>
+ <nav class="links" aria-label="Family pages">
+  <a href="gameshelf/">🎲 Game Shelf</a>
+ </nav>
+</main>
+<footer>© <span id="y"></span> The Hicks Family</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
