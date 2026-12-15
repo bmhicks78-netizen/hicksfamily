@@ -150,8 +150,10 @@ button{font:inherit;color:inherit}
 .lightbox img{max-width:100%;max-height:100%;border-radius:8px}
 
 .loading{color:var(--muted);padding:40px 0}
-.home{display:inline-block;font-size:.85rem;font-weight:600;text-decoration:none;margin-bottom:6px}
-.adm{margin-top:28px;text-align:center;font-size:.85rem;color:var(--muted)}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-bottom:8px;font-size:.85rem}
+.home{font-weight:600;text-decoration:none}
+.adm{color:var(--muted)}
+#adm-form .form{margin:4px 0 12px}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 
 /* Editing, history, family notes */
@@ -368,7 +370,7 @@ button{font:inherit;color:inherit}
     const prots = [...Array.from(new Set(list.map(r=>r.protein).filter(Boolean))).sort((a,b)=> (a==="Meatless")-(b==="Meatless") || a.localeCompare(b))];
     app.innerHTML = `
       <header class="top">
-        <div class="brand"><a class="home" href="/">← hicksfamily.us</a><h1>${esc(S.site.name || "Family Recipes")}</h1>
+        <div class="brand"><div class="topbar">${S.canWrite ? '<span class="adm">Editing unlocked · <button class="linkbtn" id="adm-off">Lock</button></span>' : '<button class="linkbtn" id="adm-on">Admin</button>'}<a class="home" href="/">← hicksfamily.us</a></div><div id="adm-form"></div><h1>${esc(S.site.name || "Family Recipes")}</h1>
           <p>Family recipes and the ones from other places we keep coming back to.</p></div>
         <div class="count">${list.length} recipe${list.length===1?"":"s"}</div>
       </header>
@@ -395,8 +397,7 @@ button{font:inherit;color:inherit}
           <button data-layout="tiles" aria-pressed="${S.layout==="tiles"}">Tiles</button>
         </div></div>
       <div id="grid"></div>
-      <p class="adm">${S.canWrite ? 'Editing unlocked on this device · <button class="linkbtn" id="adm-off">Lock</button>' : '<button class="linkbtn" id="adm-on">Admin</button>'}</p>
-      <div id="adm-form"></div>`;
+`;
     app.querySelectorAll("[data-layout]").forEach(b => b.onclick = () => {
       S.layout = b.dataset.layout; try { localStorage.setItem("layout", S.layout); } catch(e){}
       app.querySelectorAll("[data-layout]").forEach(x => x.setAttribute("aria-pressed", x.dataset.layout===S.layout));
